@@ -74,3 +74,7 @@ certs/*.pfx
 
 # Temp files
 tmp_hashgen/
+
+# External deployment and certificates
+DESPLIEGUE_EXTERNO/
+Certificados/

@@ -6,7 +6,7 @@
     </main>
 
     <footer>
-        <div id="footer">© 2025 TouWare | All Rights Reserved |
+        <div id="footer">© 2026 TouWare | All Rights Reserved |
             <a href="http://touware.com" target="_blank">www.touware.com</a>
         </div>
     </footer>

@@ -80,14 +80,6 @@
         {{ t('employees') }}
       </router-link>
 
-      <!-- Opción visible solo si NO está logueado -->
-      <router-link 
-        v-if="!isLoggedIn && !isMobile"
-        :to="{ name: 'contact' }"
-        class="inline-flex items-center px-4 h-full transition-colors hover:bg-blue-600 hover:text-white"
-      >
-        {{ t('contact_us') }}
-      </router-link>
 
       <!-- Escritorio: Registros -->
       <router-link 

@@ -1,0 +1,76 @@
+# .gitignore for TempHora project
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.vs/
+
+# Logs
+*.log
+*_log.txt
+*_log_utf8.txt
+build_output.txt
+ef_error.txt
+ef_error_utf8.txt
+update_error.txt
+update_error_utf8.txt
+clean_log.txt
+db_update_error.txt
+ef_add_out.txt
+ef_out.txt
+ef_update_verbose.txt
+error_final.txt
+migrate_log.txt
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Backend (.NET)
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.Development.json
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend (Node/Vite/Vite)
+node_modules/
+dist/
+dev-dist/
+.vite/
+.env
+.env.debug
+.env.production
+.env.local
+.env.*.local
+
+# Mobile (Gradle/Android/Kotlin)
+.gradle/
+build/
+/local.properties
+/.kotlin/
+*.keystore
+!debug.keystore
+
+# Docker
+.dockerignore
+# (Keep actual docker files)
+
+# Certificates (CAREFUL: We should probably ignore these if they are sensitive)
+Certificados/*.pfx
+Certificados/*.crt
+Certificados/*.key
+certs/*.crt
+certs/*.key
+certs/*.pem
+certs/*.pfx
+
+# Temp files
+tmp_hashgen/

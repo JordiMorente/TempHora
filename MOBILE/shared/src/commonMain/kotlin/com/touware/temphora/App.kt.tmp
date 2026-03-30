@@ -1,0 +1,144 @@
+            if (showEditDialog && editingRecord != null) {
+                AlertDialog(
+                    onDismissRequest = { showEditDialog = false },
+                    buttons = {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(8.dp),
+                            horizontalArrangement = Arrangement.End
+                        ) {
+                            TextButton(onClick = { showEditDialog = false }) {
+                                Text(currentStrings.cancel)
+                            }
+                            Spacer(Modifier.width(8.dp))
+                            Button(onClick = {
+                                val h = editHour.toIntOrNull() ?: 0
+                                val m = editMinute.toIntOrNull() ?: 0
+                                val s = editSecond.toIntOrNull() ?: 0
+                                val newDateTime = LocalDateTime(editDate.year, editDate.monthNumber, editDate.dayOfMonth, h, m, s)
+                                val instant = newDateTime.toInstant(TimeZone.currentSystemDefault())
+                                scope.launch {
+                                    val editRequest = ActualizarRegistroRequest(
+                                        fechaHora = instant.toString(),
+                                        latitud = editingRecord!!.latitud,
+                                        longitud = editingRecord!!.longitud,
+                                        motivoId = editMotivoId,
+                                        isNotUpdated = editIsNotUpdated,
+                                        tipo = editTipo
+                                    )
+                                    api.putRegistro(editingRecord!!.id, editRequest)
+                                    loadRegistros()
+                                    showEditDialog = false
+                                }
+                            }) {
+                                Text(currentStrings.save)
+                            }
+                        }
+                    },
+                    title = { Text(currentStrings.editRecord, fontWeight = FontWeight.Bold) },
+                    text = {
+                        Column {
+                            Text(currentStrings.dateFrom, fontSize = 12.sp, color = Color.Gray)
+                            var showEditDatePicker by remember { mutableStateOf(false) }
+                            showDatePicker(
+                                show = showEditDatePicker,
+                                initialDate = editDate,
+                                onDateSelected = { editDate = it; showEditDatePicker = false },
+                                onDismiss = { showEditDatePicker = false }
+                            )
+                            OutlinedButton(
+                                onClick = { showEditDatePicker = true },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(8.dp)
+                            ) {
+                                Text("${editDate.dayOfMonth.toString().padStart(2, '0')}/${editDate.monthNumber.toString().padStart(2, '0')}/${editDate.year}")
+                            }
+                            Spacer(Modifier.height(16.dp))
+                            Text(currentStrings.timeLabel, fontSize = 12.sp, color = Color.Gray)
+                            
+                            var showEditTimePicker by remember { mutableStateOf(false) }
+                            showTimePicker(
+                                show = showEditTimePicker,
+                                initialHour = editHour.toIntOrNull() ?: 0,
+                                initialMinute = editMinute.toIntOrNull() ?: 0,
+                                onTimeSelected = { h, m ->
+                                    editHour = h.toString().padStart(2, '0')
+                                    editMinute = m.toString().padStart(2, '0')
+                                    showEditTimePicker = false
+                                },
+                                onDismiss = { showEditTimePicker = false }
+                            )
+
+                            OutlinedButton(
+                                onClick = { showEditTimePicker = true },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(8.dp)
+                            ) {
+                                Text("$editHour:$editMinute:$editSecond")
+                            }
+
+                            Spacer(Modifier.height(16.dp))
+                            Text(currentStrings.reasonLabel, fontSize = 12.sp, color = Color.Gray)
+                            Box(modifier = Modifier.fillMaxWidth()) {
+                                OutlinedButton(
+                                    onClick = { isEditMotivoMenuExpanded = true },
+                                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                                    shape = RoundedCornerShape(8.dp)
+                                ) {
+                                    val currentMotivo = motivos.find { it.id == editMotivoId }
+                                    Text(currentMotivo?.texto ?: currentStrings.selectReason, color = if (currentMotivo != null) Color.Black else Color.Gray)
+                                    Spacer(Modifier.weight(1f))
+                                    Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = Color.Gray)
+                                }
+                                DropdownMenu(
+                                    expanded = isEditMotivoMenuExpanded,
+                                    onDismissRequest = { isEditMotivoMenuExpanded = false }
+                                ) {
+                                    motivos.forEach { motivo ->
+                                        DropdownMenuItem(onClick = {
+                                            editMotivoId = motivo.id
+                                            isEditMotivoMenuExpanded = false
+                                        }) {
+                                            Text(motivo.texto)
+                                        }
+                                    }
+                                }
+                            }
+
+                            Spacer(Modifier.height(16.dp))
+                            Text(currentStrings.type, fontSize = 12.sp, color = Color.Gray)
+                            Box(modifier = Modifier.fillMaxWidth()) {
+                                OutlinedButton(
+                                    onClick = { isEditTipoMenuExpanded = true },
+                                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                                    shape = RoundedCornerShape(8.dp)
+                                ) {
+                                    val label = if (editTipo == "entrada") currentStrings.entry else currentStrings.exit
+                                    Text(label, color = Color.Black)
+                                    Spacer(Modifier.weight(1f))
+                                    Icon(Icons.Default.ArrowDropDown, contentDescription = null, tint = Color.Gray)
+                                }
+                                DropdownMenu(
+                                    expanded = isEditTipoMenuExpanded,
+                                    onDismissRequest = { isEditTipoMenuExpanded = false }
+                                ) {
+                                    DropdownMenuItem(onClick = {
+                                        editTipo = "entrada"
+                                        isEditTipoMenuExpanded = false
+                                    }) {
+                                        Text(currentStrings.entry)
+                                    }
+                                    DropdownMenuItem(onClick = {
+                                        editTipo = "salida"
+                                        isEditTipoMenuExpanded = false
+                                    }) {
+                                        Text(currentStrings.exit)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                )
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "appId": "com.touware.temphora",
+  "appName": "TempHora",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

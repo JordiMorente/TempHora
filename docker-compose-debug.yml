@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./BACK/JwtAuth
+      dockerfile: Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal;Database=TEMPHORA;User=root;Password=Siemens1;
+    networks:
+      - temphora-network
+
+  frontend:
+    build:
+      context: ./FRONT/temphora
+      args:
+        - VITE_MODE=debug
+    depends_on:
+      - backend
+    networks:
+      - temphora-network
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+      - "443:443"
+      - "5001:5001"
+    volumes:
+      - ./nginx/nginx-debug.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - temphora-network
+
+networks:
+  temphora-network:
+    driver: bridge

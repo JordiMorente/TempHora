@@ -56,6 +56,13 @@ interface Strings {
     val errorOnlyExit: String
     val errorOnlyEntry: String
     val type: String
+    val plannedHours: String
+    val actualHours: String
+    val extraHours: String
+    val lblAnnualTotalHours: String
+    val vacationControl: String
+    val laboralCalendar: String
+    val days: String
 }
 
 class SpanishStrings : Strings {
@@ -109,6 +116,13 @@ class SpanishStrings : Strings {
     override val errorOnlyExit = "Solo puede hacer salida"
     override val errorOnlyEntry = "Solo puede hacer entrada"
     override val type = "Tipo"
+    override val plannedHours = "Horas Previstas"
+    override val actualHours = "Horas Realizadas"
+    override val extraHours = "Horas Extra"
+    override val lblAnnualTotalHours = "Total Horas Anuales"
+    override val vacationControl = "Control Vacaciones"
+    override val laboralCalendar = "Calendario Laboral"
+    override val days = "Días"
 }
 
 class CatalanStrings : Strings {
@@ -162,6 +176,13 @@ class CatalanStrings : Strings {
     override val errorOnlyExit = "Només pot fer sortida"
     override val errorOnlyEntry = "Només pot fer entrada"
     override val type = "Tipus"
+    override val plannedHours = "Hores Previstes"
+    override val actualHours = "Hores Realitzades"
+    override val extraHours = "Hores Extra"
+    override val lblAnnualTotalHours = "Total Hores Anuals"
+    override val vacationControl = "Control Vacances"
+    override val laboralCalendar = "Calendari Laboral"
+    override val days = "Dies"
 }
 
 class EnglishStrings : Strings {
@@ -215,6 +236,13 @@ class EnglishStrings : Strings {
     override val errorOnlyExit = "You can only log an exit"
     override val errorOnlyEntry = "You can only log an entry"
     override val type = "Type"
+    override val plannedHours = "Planned Hours"
+    override val actualHours = "Actual Hours"
+    override val extraHours = "Extra Hours"
+    override val lblAnnualTotalHours = "Total Annual Hours"
+    override val vacationControl = "Vacation Control"
+    override val laboralCalendar = "Laboral Calendar"
+    override val days = "Days"
 }
 
 class BasqueStrings : Strings {
@@ -268,6 +296,13 @@ class BasqueStrings : Strings {
     override val errorOnlyExit = "Irteera bakarrik egin dezakezu"
     override val errorOnlyEntry = "Sarrera bakarrik egin dezakezu"
     override val type = "Mota"
+    override val plannedHours = "Aurreikusitako Orduak"
+    override val actualHours = "Egindako Orduak"
+    override val extraHours = "Aparteko Orduak"
+    override val lblAnnualTotalHours = "Urteko Orduak Guztira"
+    override val vacationControl = "Oporren Kontrola"
+    override val laboralCalendar = "Laneko Egutegia"
+    override val days = "Egunak"
 }
 
 class GalicianStrings : Strings {
@@ -321,6 +356,13 @@ class GalicianStrings : Strings {
     override val errorOnlyExit = "Só pode facer saída"
     override val errorOnlyEntry = "Só pode facer entrada"
     override val type = "Tipo"
+    override val plannedHours = "Horas Previstas"
+    override val actualHours = "Horas Realizadas"
+    override val extraHours = "Horas Extra"
+    override val lblAnnualTotalHours = "Total Horas Anuais"
+    override val vacationControl = "Control Vacacións"
+    override val laboralCalendar = "Calendario Laboral"
+    override val days = "Días"
 }
 
 class FrenchStrings : Strings {
@@ -374,6 +416,13 @@ class FrenchStrings : Strings {
     override val errorOnlyExit = "Vous ne pouvez que sortir"
     override val errorOnlyEntry = "Vous ne pouvez qu'entrer"
     override val type = "Type"
+    override val plannedHours = "Heures Prévues"
+    override val actualHours = "Heures Réalisées"
+    override val extraHours = "Heures Suppl."
+    override val lblAnnualTotalHours = "Total Heures Annuelles"
+    override val vacationControl = "Contrôle Vacances"
+    override val laboralCalendar = "Calendrier Laboral"
+    override val days = "Jours"
 }
 
 class ItalianStrings : Strings {
@@ -427,6 +476,13 @@ class ItalianStrings : Strings {
     override val errorOnlyExit = "Puoi solo uscire"
     override val errorOnlyEntry = "Puoi solo entrare"
     override val type = "Tipo"
+    override val plannedHours = "Ore Previste"
+    override val actualHours = "Ore Realizzate"
+    override val extraHours = "Ore Extra"
+    override val lblAnnualTotalHours = "Totale Ore Annuali"
+    override val vacationControl = "Controllo Vacanze"
+    override val laboralCalendar = "Calendario Laborale"
+    override val days = "Giorni"
 }
 
 val LocalStrings = staticCompositionLocalOf<Strings> { SpanishStrings() }

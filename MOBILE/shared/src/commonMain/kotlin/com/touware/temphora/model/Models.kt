@@ -12,7 +12,36 @@ data class AuthResponse(
     val empresaId: String,
     val empresaName: String,
     val role: String,
-    val language: String = "es"
+    val language: String = "es",
+    val lunesHoras: Double = 0.0,
+    val martesHoras: Double = 0.0,
+    val miercolesHoras: Double = 0.0,
+    val juevesHoras: Double = 0.0,
+    val viernesHoras: Double = 0.0,
+    val sabadoHoras: Double = 0.0,
+    val domingoHoras: Double = 0.0,
+    val jornadaDetalles: List<JornadaLaboralMesResponse>? = null,
+    val jornadaExcepciones: List<JornadaLaboralExcepcionResponse>? = null
+)
+
+@Serializable
+data class JornadaLaboralMesResponse(
+    val mes: Int,
+    val lunesHoras: Double = 0.0,
+    val martesHoras: Double = 0.0,
+    val miercolesHoras: Double = 0.0,
+    val juevesHoras: Double = 0.0,
+    val viernesHoras: Double = 0.0,
+    val sabadoHoras: Double = 0.0,
+    val domingoHoras: Double = 0.0
+)
+
+@Serializable
+data class JornadaLaboralExcepcionResponse(
+    val id: Int,
+    val fecha: String,
+    val horas: Double,
+    val motivo: String? = null
 )
 
 @Serializable
@@ -65,7 +94,8 @@ data class ActualizarRegistroRequest(
 @Serializable
 data class AnnualSummaryResponse(
     val totalHoursRealized: Double,
-    val totalHoursGoal: Double
+    val totalHoursGoal: Double,
+    val totalHoursExtra: Double = 0.0
 )
 
 @Serializable

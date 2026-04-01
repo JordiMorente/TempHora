@@ -10,6 +10,8 @@ services:
       - ConnectionStrings__DefaultConnection=Server=host.docker.internal;Database=TEMPHORA;User=root;Password=Siemens1;
     networks:
       - temphora-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   frontend:
     build:

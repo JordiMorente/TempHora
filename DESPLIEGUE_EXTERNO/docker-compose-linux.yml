@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  backend:
+    image: jmorente/temphora_backend_linux:latest
+    container_name: temphora_backend_linux
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Server=host.docker.internal;Database=temphora;User=root;Password=Siemens1;
+    networks:
+      - temphora-network
+    restart: always
+
+  frontend:
+    image: jmorente/temphora_frontend_linux:latest
+    container_name: temphora_frontend_linux
+    depends_on:
+      - backend
+    networks:
+      - temphora-network
+    restart: always
+
+  nginx:
+    image: nginx:latest
+    container_name: temphora_nginx_linux
+    ports:
+      - "80:80"
+      - "443:443"
+      - "5001:5001"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./Certificados:/etc/nginx/certs:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - temphora-network
+    restart: always
+
+networks:
+  temphora-network:
+    driver: bridge

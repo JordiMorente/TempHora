@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using WebApiAuth.Data;
 using WebApiAuth.Dtos;
 using WebApiAuth.Services;
+using System.Linq;
 
 namespace WebApiAuth.Controllers
 {
@@ -31,6 +32,10 @@ namespace WebApiAuth.Controllers
             {
                 user = await _db.Users
                     .Include(u => u.Empresa)
+                    .Include(u => u.JornadaLaboral)
+                        .ThenInclude(j => j.Detalles)
+                    .Include(u => u.JornadaLaboral)
+                        .ThenInclude(j => j.Excepciones)
                     .FirstOrDefaultAsync(u => u.Email == request.Email);
 
                 if (user == null || string.IsNullOrEmpty(user.Pin))
@@ -58,6 +63,10 @@ namespace WebApiAuth.Controllers
             {
                 user = await _db.Users
                     .Include(u => u.Empresa)
+                    .Include(u => u.JornadaLaboral)
+                        .ThenInclude(j => j.Detalles)
+                    .Include(u => u.JornadaLaboral)
+                        .ThenInclude(j => j.Excepciones)
                     .FirstOrDefaultAsync(u => u.Email == request.Email);
 
                 if (user == null)
@@ -111,7 +120,30 @@ namespace WebApiAuth.Controllers
                 EmpresaID = user.EmpresaId.ToString(), 
                 EmpresaName = user.Empresa?.Name ?? "", 
                 Role = user.Role ?? "",
-                Language = user.Language
+                Language = user.Language,
+                LunesHoras = user.LunesHoras,
+                MartesHoras = user.MartesHoras,
+                MiercolesHoras = user.MiercolesHoras,
+                JuevesHoras = user.JuevesHoras,
+                ViernesHoras = user.ViernesHoras,
+                SabadoHoras = user.SabadoHoras,
+                DomingoHoras = user.DomingoHoras,
+                JornadaDetalles = user.JornadaLaboral?.Detalles.Select(d => new JornadaLaboralMesDto {
+                    Mes = d.Mes,
+                    LunesHoras = d.LunesHoras,
+                    MartesHoras = d.MartesHoras,
+                    MiercolesHoras = d.MiercolesHoras,
+                    JuevesHoras = d.JuevesHoras,
+                    ViernesHoras = d.ViernesHoras,
+                    SabadoHoras = d.SabadoHoras,
+                    DomingoHoras = d.DomingoHoras
+                }).ToList(),
+                JornadaExcepciones = user.JornadaLaboral?.Excepciones.Select(e => new JornadaLaboralExcepcionDto {
+                    Id = e.Id,
+                    Fecha = e.Fecha,
+                    Horas = e.Horas,
+                    Motivo = e.Motivo
+                }).ToList()
             });
         }
 
@@ -136,6 +168,10 @@ namespace WebApiAuth.Controllers
         {
             var user = await _db.Users
                 .Include(u => u.Empresa)
+                .Include(u => u.JornadaLaboral)
+                    .ThenInclude(j => j.Detalles)
+                .Include(u => u.JornadaLaboral)
+                    .ThenInclude(j => j.Excepciones)
                 .FirstOrDefaultAsync(u => u.Email == request.Email && u.BiometricToken == request.BiometricToken);
 
             if (user == null || string.IsNullOrEmpty(user.BiometricToken))
@@ -173,7 +209,30 @@ namespace WebApiAuth.Controllers
                 EmpresaID = user.EmpresaId.ToString(), 
                 EmpresaName = user.Empresa?.Name ?? "", 
                 Role = user.Role ?? "",
-                Language = user.Language
+                Language = user.Language,
+                LunesHoras = user.LunesHoras,
+                MartesHoras = user.MartesHoras,
+                MiercolesHoras = user.MiercolesHoras,
+                JuevesHoras = user.JuevesHoras,
+                ViernesHoras = user.ViernesHoras,
+                SabadoHoras = user.SabadoHoras,
+                DomingoHoras = user.DomingoHoras,
+                JornadaDetalles = user.JornadaLaboral?.Detalles.Select(d => new JornadaLaboralMesDto {
+                    Mes = d.Mes,
+                    LunesHoras = d.LunesHoras,
+                    MartesHoras = d.MartesHoras,
+                    MiercolesHoras = d.MiercolesHoras,
+                    JuevesHoras = d.JuevesHoras,
+                    ViernesHoras = d.ViernesHoras,
+                    SabadoHoras = d.SabadoHoras,
+                    DomingoHoras = d.DomingoHoras
+                }).ToList(),
+                JornadaExcepciones = user.JornadaLaboral?.Excepciones.Select(e => new JornadaLaboralExcepcionDto {
+                    Id = e.Id,
+                    Fecha = e.Fecha,
+                    Horas = e.Horas,
+                    Motivo = e.Motivo
+                }).ToList()
             });
         }
 

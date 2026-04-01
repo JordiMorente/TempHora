@@ -12,12 +12,18 @@ import Usuarios from '../views/Usuarios.vue'
 import MantEmpresa from '../views/MantEmpresa.vue'
 import MantUsuario from '../views/MantUsuario.vue'
 import RegistrosFinal from '../views/RegistrosFinal.vue'
+import Jornadas from '../views/Jornadas.vue'
 
 const routes = [
   {
     path: '/',
     component: DefaultLayout,
     children: [
+      {
+        path: "/jornadas",
+        name: "jornadas",
+        component: Jornadas,
+      },
     {
         path: "/MantUsuario",
         name: "mantusuario",

@@ -61,11 +61,19 @@ fun RecordsView(
         scope.launch {
             isLoading = true
             try {
-                registros = api.getRegistros(
+                val raw = api.getRegistros(
                     user.userId,
                     from = fromDate.toString(),
                     to = toDate.toString()
                 )
+                // Filtrado local para respetar el día calendario del usuario (System TimeZone)
+                registros = raw.filter { reg ->
+                    try {
+                        val instant = Instant.parse(reg.fechaHora)
+                        val local = instant.toLocalDateTime(TimeZone.currentSystemDefault())
+                        local.date in fromDate..toDate
+                    } catch(e: Exception) { true }
+                }
             } catch (e: Exception) {}
             finally { isLoading = false }
         }

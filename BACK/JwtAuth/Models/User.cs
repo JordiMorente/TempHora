@@ -37,5 +37,28 @@ namespace WebApiAuth.Models
 
         [MaxLength(10)]
         public string Language { get; set; } = "es";
+
+        [MaxLength(20)]
+        public string? Jornada_Type { get; set; }
+        public int Jornada_Start_Week { get; set; } = 1;
+        public int Jornada_End_Week { get; set; } = 5;
+
+        public int? JornadaLaboralId { get; set; }
+        public JornadaLaboral? JornadaLaboral { get; set; }
+
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal LunesHoras { get; set; } = 0;
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal MartesHoras { get; set; } = 0;
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal MiercolesHoras { get; set; } = 0;
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal JuevesHoras { get; set; } = 0;
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal ViernesHoras { get; set; } = 0;
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal SabadoHoras { get; set; } = 0;
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal DomingoHoras { get; set; } = 0;
     }
 }

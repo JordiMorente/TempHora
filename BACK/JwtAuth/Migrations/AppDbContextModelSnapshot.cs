@@ -22,6 +22,35 @@ namespace WebApiAuth.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("WebApiAuth.Models.Concepto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<int>("EmpresaId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Horas")
+                        .HasColumnType("double");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TEMPHORA_CONCEPTS");
+                });
+
             modelBuilder.Entity("WebApiAuth.Models.Empresa", b =>
                 {
                     b.Property<int>("Id")
@@ -43,6 +72,99 @@ namespace WebApiAuth.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("EMPRESA");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.JornadaLaboral", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("EmpresaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmpresaId");
+
+                    b.ToTable("JORNADAS_LABORALES");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.JornadaLaboralExcepcion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("Horas")
+                        .HasColumnType("double");
+
+                    b.Property<int>("JornadaLaboralId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Motivo")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("JornadaLaboralId");
+
+                    b.ToTable("JORNADAS_LABORALES_EXCEPCIONES");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.JornadaLaboralMes", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("DomingoHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("JornadaLaboralId")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("JuevesHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("LunesHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("MartesHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Mes")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("MiercolesHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("SabadoHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ViernesHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("JornadaLaboralId");
+
+                    b.ToTable("JORNADAS_LABORALES_MES");
                 });
 
             modelBuilder.Entity("WebApiAuth.Models.LaborDay", b =>
@@ -285,6 +407,9 @@ namespace WebApiAuth.Migrations
                     b.Property<DateTime>("Date_Created")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<decimal>("DomingoHoras")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -296,10 +421,35 @@ namespace WebApiAuth.Migrations
                     b.Property<bool>("IsNotActive")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<int?>("JornadaLaboralId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Jornada_End_Week")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Jornada_Start_Week")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Jornada_Type")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<decimal>("JuevesHoras")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Language")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("varchar(10)");
+
+                    b.Property<decimal>("LunesHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("MartesHoras")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("MiercolesHoras")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
@@ -312,10 +462,16 @@ namespace WebApiAuth.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<decimal>("SabadoHoras")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
+
+                    b.Property<decimal>("ViernesHoras")
+                        .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
@@ -323,6 +479,8 @@ namespace WebApiAuth.Migrations
                         .IsUnique();
 
                     b.HasIndex("EmpresaId");
+
+                    b.HasIndex("JornadaLaboralId");
 
                     b.HasIndex("Pin")
                         .IsUnique();
@@ -352,6 +510,30 @@ namespace WebApiAuth.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("USER_ANNUAL_HOURS");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.UserConceptDay", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ConceptoId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConceptoId");
+
+                    b.ToTable("TEMPHORA_USER_CONCEPTS");
                 });
 
             modelBuilder.Entity("WebApiAuth.Models.VacationDay", b =>
@@ -402,6 +584,37 @@ namespace WebApiAuth.Migrations
                     b.ToTable("TEMPHORA_VACATION_REQUESTS");
                 });
 
+            modelBuilder.Entity("WebApiAuth.Models.JornadaLaboral", b =>
+                {
+                    b.HasOne("WebApiAuth.Models.Empresa", "Empresa")
+                        .WithMany()
+                        .HasForeignKey("EmpresaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Empresa");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.JornadaLaboralExcepcion", b =>
+                {
+                    b.HasOne("WebApiAuth.Models.JornadaLaboral", "JornadaLaboral")
+                        .WithMany("Excepciones")
+                        .HasForeignKey("JornadaLaboralId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("JornadaLaboral");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.JornadaLaboralMes", b =>
+                {
+                    b.HasOne("WebApiAuth.Models.JornadaLaboral", null)
+                        .WithMany("Detalles")
+                        .HasForeignKey("JornadaLaboralId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("WebApiAuth.Models.Registro", b =>
                 {
                     b.HasOne("WebApiAuth.Models.Empresa", "Empresa")
@@ -435,7 +648,14 @@ namespace WebApiAuth.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("WebApiAuth.Models.JornadaLaboral", "JornadaLaboral")
+                        .WithMany()
+                        .HasForeignKey("JornadaLaboralId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Empresa");
+
+                    b.Navigation("JornadaLaboral");
                 });
 
             modelBuilder.Entity("WebApiAuth.Models.UserAnnualHours", b =>
@@ -447,6 +667,17 @@ namespace WebApiAuth.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.UserConceptDay", b =>
+                {
+                    b.HasOne("WebApiAuth.Models.Concepto", "Concepto")
+                        .WithMany()
+                        .HasForeignKey("ConceptoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Concepto");
                 });
 
             modelBuilder.Entity("WebApiAuth.Models.VacationRequest", b =>
@@ -463,6 +694,13 @@ namespace WebApiAuth.Migrations
             modelBuilder.Entity("WebApiAuth.Models.Empresa", b =>
                 {
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("WebApiAuth.Models.JornadaLaboral", b =>
+                {
+                    b.Navigation("Detalles");
+
+                    b.Navigation("Excepciones");
                 });
 #pragma warning restore 612, 618
         }

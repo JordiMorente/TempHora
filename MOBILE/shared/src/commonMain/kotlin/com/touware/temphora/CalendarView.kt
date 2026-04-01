@@ -113,6 +113,74 @@ fun CalendarView(user: AuthResponse, api: TempHoraApi) {
                 if (isLoading) {
                     LinearProgressIndicator(modifier = Modifier.fillMaxWidth().height(2.dp).padding(top = 4.dp))
                 }
+                
+                val annualGoalHours = remember(currentYear, user, marcados.keys.size) {
+                    var total = 0.0
+                    for (m in 1..12) {
+                        val days = getDaysInMonth(currentYear, m)
+                        for (d in 1..days) {
+                            val date = LocalDate(currentYear, m, d)
+                            val dStr = date.toString()
+                            
+                            // 1. Excepciones
+                            val exc = user.jornadaExcepciones?.find { it.fecha.split("T")[0] == dStr }
+                            if (exc != null) {
+                                total += exc.horas
+                                continue
+                            }
+                            
+                            // 2. Vacaciones (Aprobadas)
+                             val isVacation = marcados["$currentYear-${m-1}-vacaciones"]?.contains(d) ?: false
+                             if (isVacation) continue
+
+                            // 3. Festivos
+                            val isFestivo = marcados["$currentYear-${m-1}-festivo"]?.contains(d) ?: false
+                            // Si es domingo por defecto (sin marca manual de laborable)
+                            val isSunday = date.dayOfWeek == DayOfWeek.SUNDAY
+                            if (isFestivo || (isSunday && marcados["$currentYear-${m-1}-laborable"]?.contains(d) != true)) continue
+                            
+                            // 4. Jornada estándar
+                            val det = user.jornadaDetalles?.find { it.mes == m }
+                            val h = if (det != null) {
+                                when (date.dayOfWeek.isoDayNumber) {
+                                    1 -> det.lunesHoras; 2 -> det.martesHoras; 3 -> det.miercolesHoras; 4 -> det.juevesHoras; 5 -> det.viernesHoras; 6 -> det.sabadoHoras; 7 -> det.domingoHoras; else -> 0.0
+                                }
+                            } else {
+                                when (date.dayOfWeek.isoDayNumber) {
+                                    1 -> user.lunesHoras; 2 -> user.martesHoras; 3 -> user.miercolesHoras; 4 -> user.juevesHoras; 5 -> user.viernesHoras; 6 -> user.sabadoHoras; 7 -> user.domingoHoras; else -> 0.0
+                                }
+                            }
+                            total += h
+                        }
+                    }
+                    total
+                }
+
+                val totalVacationDays = remember(currentYear, marcados.keys.size) {
+                    var count = 0
+                    for (m in 0..11) {
+                        count += marcados["$currentYear-$m-vacaciones"]?.size ?: 0
+                    }
+                    count
+                }
+
+                if (annualGoalHours > 0 || totalVacationDays > 0) {
+                    Spacer(Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "${currentStrings.lblAnnualTotalHours}: ${annualGoalHours.toInt()}h",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF1D4ED8)
+                        )
+                        if (totalVacationDays > 0) {
+                            Spacer(Modifier.width(8.dp))
+                            Box(modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(Color(0xFFDCFCE7)).padding(horizontal = 6.dp, vertical = 2.dp)) {
+                                Text("$totalVacationDays ${currentStrings.days}", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFF166534))
+                            }
+                        }
+                    }
+                }
             }
         }
         

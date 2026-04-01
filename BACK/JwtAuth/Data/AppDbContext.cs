@@ -16,6 +16,11 @@ namespace WebApiAuth.Data
         public DbSet<LaborDay> LaborDays { get; set; } = null!;
         public DbSet<VacationDay> Vacations { get; set; } = null!;
         public DbSet<VacationRequest> VacationRequests { get; set; } = null!;
+        public DbSet<JornadaLaboral> JornadasLaborales { get; set; } = null!;
+        public DbSet<JornadaLaboralMes> JornadasLaboralesMeses { get; set; } = null!;
+        public DbSet<JornadaLaboralExcepcion> JornadaLaboralExcepciones { get; set; } = null!;
+        public DbSet<Concepto> Conceptos { get; set; } = null!;
+        public DbSet<UserConceptDay> UserConcepts { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,6 +31,25 @@ namespace WebApiAuth.Data
                 b.HasIndex(u => u.Email).IsUnique();
                 b.HasIndex(u => u.Pin).IsUnique();
             });
+
+            modelBuilder.Entity<JornadaLaboral>()
+                .HasMany(j => j.Detalles)
+                .WithOne()
+                .HasForeignKey(d => d.JornadaLaboralId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<JornadaLaboral>()
+                .HasMany(j => j.Excepciones)
+                .WithOne(e => e.JornadaLaboral)
+                .HasForeignKey(e => e.JornadaLaboralId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.JornadaLaboral)
+                .WithMany()
+                .HasForeignKey(u => u.JornadaLaboralId)
+                .OnDelete(DeleteBehavior.SetNull);
+
             modelBuilder.Entity<User>()
                     .HasOne(u => u.Empresa)
                     .WithMany(e => e.Users)

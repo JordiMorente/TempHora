@@ -80,6 +80,14 @@
         {{ t('employees') }}
       </router-link>
 
+      <router-link 
+        v-if="isSuper && isLoggedIn && !isMobile"
+        :to="{ name: 'jornadas' }"
+        class="inline-flex items-center px-4 h-full transition-colors hover:bg-blue-600 hover:text-white"
+      >
+        {{ t('work_schedules') }}
+      </router-link>
+
 
       <!-- Escritorio: Registros -->
       <router-link 

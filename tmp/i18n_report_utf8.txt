@@ -1,0 +1,99 @@
+﻿Analysis of translations:
+
+### CA ###
+- UNTRANSLATED KEYS (23):
+  * login: "ENTRAR"
+  * entry: "Entrada"
+  * admin: "Administrador"
+  * language: "Idioma"
+  * save: "Guardar"
+  * edit: "Editar"
+  * delete: "Eliminar"
+  * enterButton: "ENTRAR"
+  * history: "Historial"
+  * create_company: "Crear Empresa"
+  * holiday: "Festivo"
+  * workday_ext: "Laborable Ext."
+  * approved: "Aprobadas"
+  * approve: "Aprobar"
+  * error_saving: "Error al guardar"
+  * edit_company: "Editar Empresa"
+  * export: "Exportar"
+  * optional: "Opcional"
+  * total_general: "TOTAL GENERAL"
+  * select_role: "Selecciona un rol"
+  * manage: "Gestionar"
+  * work_schedule: "Jornada Laboral"
+  * new_schedule: "Nueva Jornada"
+
+### EN ###
+- UNTRANSLATED KEYS (1):
+  * total_general: "TOTAL GENERAL"
+
+### FR ###
+- MISSING KEYS (11): work_schedule, schedule_type, start_day, end_day, day_monday, day_tuesday, day_wednesday, day_thursday, day_friday, day_saturday, day_sunday
+
+### IT ###
+- MISSING KEYS (11): work_schedule, schedule_type, start_day, end_day, day_monday, day_tuesday, day_wednesday, day_thursday, day_friday, day_saturday, day_sunday
+- UNTRANSLATED KEYS (5):
+  * logout: "Cerrar Sesi├│n"
+  * calendar: "Calendario"
+  * type: "Tipo"
+  * reason: "Motivo"
+  * holiday: "Festivo"
+
+### GL ###
+- MISSING KEYS (11): work_schedule, schedule_type, start_day, end_day, day_monday, day_tuesday, day_wednesday, day_thursday, day_friday, day_saturday, day_sunday
+- UNTRANSLATED KEYS (49):
+  * controlHorario: "Control de Horarios"
+  * login: "ENTRAR"
+  * calendar: "Calendario"
+  * entry: "Entrada"
+  * employees: "Usuarios"
+  * companies: "Empresas"
+  * admin: "Administrador"
+  * language: "Idioma"
+  * cancel: "Cancelar"
+  * edit: "Editar"
+  * delete: "Eliminar"
+  * loginWithUser: "Usuario"
+  * enterButton: "ENTRAR"
+  * history: "Historial"
+  * active: "Activo"
+  * inactive: "Inactivo"
+  * type: "Tipo"
+  * reason: "Motivo"
+  * selected: "Seleccionado"
+  * total_companies: "Empresas"
+  * active_operators: "Operarios Activos"
+  * create_company: "Crear Empresa"
+  * create_user: "Crear Usuario"
+  * update: "Actualizar"
+  * loading: "Cargando..."
+  * laboral_calendar: "Calendario Laboral"
+  * holiday: "Festivo"
+  * approved: "Aprobadas"
+  * approve: "Aprobar"
+  * requested: "Solicitadas"
+  * all: "Todos"
+  * days: "d├¡as"
+  * accepted: "Aceptado"
+  * edit_company: "Editar Empresa"
+  * edit_user: "Editar Usuario"
+  * user: "Usuario"
+  * active_status: "Activo"
+  * contact_us: "Contacto"
+  * export: "Exportar"
+  * optional: "Opcional"
+  * hours: "Horas"
+  * update_success: "Actualizado correctamente"
+  * company_created_success: "Empresa creada correctamente!"
+  * user_created_success: "Usuario creado correctamente!"
+  * select_role: "Selecciona un rol"
+  * planned_hours_short: "Horas Previstas"
+  * actual_hours_short: "Horas Realizadas"
+  * extra_hours_short: "Horas Extra"
+  * view_all: "Ver todo"
+
+### EU ###
+- MISSING KEYS (11): work_schedule, schedule_type, start_day, end_day, day_monday, day_tuesday, day_wednesday, day_thursday, day_friday, day_saturday, day_sunday

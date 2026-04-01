@@ -75,6 +75,16 @@ certs/*.pfx
 # Temp files
 tmp_hashgen/
 
-# External deployment and certificates
-DESPLIEGUE_EXTERNO/
+# Certificates and Keys
 Certificados/
+certs/
+Android-Key/
+*.pfx
+*.cer
+*.crt
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+!debug.keystore

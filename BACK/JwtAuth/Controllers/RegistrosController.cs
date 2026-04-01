@@ -44,13 +44,16 @@ namespace WebApiAuth.Controllers
         {
             if (from.HasValue)
             {
-                query = query.Where(r => r.FechaHoraModificada >= from.Value);
+                // Ampliamos el rango de búsqueda 1 día para capturar desfases UTC/Local
+                var widenedFrom = from.Value.Date.AddDays(-1);
+                query = query.Where(r => r.FechaHoraModificada >= widenedFrom);
             }
 
             if (to.HasValue)
             {
-                var toDate = to.Value.Date.AddDays(1).AddTicks(-1);
-                query = query.Where(r => r.FechaHoraModificada <= toDate);
+                // Ampliamos el rango de búsqueda para capturar desfases UTC/Local
+                var widenedTo = to.Value.Date.Date.AddDays(2).AddTicks(-1);
+                query = query.Where(r => r.FechaHoraModificada <= widenedTo);
             }
 
             var registros = await query
@@ -197,16 +200,26 @@ namespace WebApiAuth.Controllers
                 }
             }
 
+            // --- NUEVO: Incluir horas de conceptos (Bajas, etc) como horas trabajadas ---
+            var conceptHours = await _context.UserConcepts
+                .Include(c => c.Concepto)
+                .Where(c => c.UsuarioId == usuarioId && c.Date.Year == year)
+                .SumAsync(c => c.Concepto != null ? c.Concepto.Horas : 0);
+
             var goal = await _context.UserAnnualHours
                 .Where(h => h.UserId == usuarioId && h.Year == year)
                 .Select(h => h.TotalHours)
                 .FirstOrDefaultAsync();
 
+            var realized = Math.Round((decimal)(totalSeconds / 3600.0) + (decimal)conceptHours, 2);
+            var extra = Math.Max(0m, realized - (decimal)goal);
+
             return Ok(new
             {
                 Year = year,
-                TotalHoursRealized = Math.Round((decimal)(totalSeconds / 3600.0), 2),
-                TotalHoursGoal = goal
+                TotalHoursRealized = realized,
+                TotalHoursGoal = goal,
+                TotalHoursExtra = extra
             });
         }
 

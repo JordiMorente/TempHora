@@ -9,6 +9,8 @@ CREATE DATABASE IF NOT EXISTS `TEMPHORA` CHARACTER SET utf8mb4 COLLATE utf8mb4_u
 USE `TEMPHORA`;
 
 -- 2. Eliminar tablas si existen (opcional, comentar si se prefiere no borrar datos)
+DROP TABLE IF EXISTS `TEMPHORA_USER_CONCEPTS`;
+DROP TABLE IF EXISTS `TEMPHORA_CONCEPTS`;
 DROP TABLE IF EXISTS `USER_ANNUAL_HOURS`;
 DROP TABLE IF EXISTS `TEMPHORA_VACATION_REQUESTS`;
 DROP TABLE IF EXISTS `REGISTROS`;
@@ -133,7 +135,28 @@ CREATE TABLE `USER_ANNUAL_HOURS` (
     CONSTRAINT `FK_USER_ANNUAL_HOURS_USERS_UserId` FOREIGN KEY (`UserId`) REFERENCES `USERS` (`Id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 12. Insertar Datos de Semilla (Motivos)
+-- 12. Crear Tabla TEMPHORA_CONCEPTS
+CREATE TABLE `TEMPHORA_CONCEPTS` (
+    `Id` int(11) NOT NULL AUTO_INCREMENT,
+    `Nombre` varchar(100) NOT NULL,
+    `Horas` decimal(18,2) NOT NULL,
+    `Color` varchar(20) NOT NULL,
+    `EmpresaId` int(11) NOT NULL,
+    PRIMARY KEY (`Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 13. Crear Tabla TEMPHORA_USER_CONCEPTS
+CREATE TABLE `TEMPHORA_USER_CONCEPTS` (
+    `Id` int(11) NOT NULL AUTO_INCREMENT,
+    `ConceptoId` int(11) NOT NULL,
+    `UsuarioId` int(11) NOT NULL,
+    `Date` datetime(6) NOT NULL,
+    PRIMARY KEY (`Id`),
+    CONSTRAINT `FK_USER_CONCEPTS_CONCEPTO` FOREIGN KEY (`ConceptoId`) REFERENCES `TEMPHORA_CONCEPTS` (`Id`),
+    CONSTRAINT `FK_USER_CONCEPTS_USER` FOREIGN KEY (`UsuarioId`) REFERENCES `USERS` (`Id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 14. Insertar Datos de Semilla (Motivos)
 INSERT INTO `MOTIVOS` (`Id`, `Codigo`, `Texto_ES`, `Texto_CA`, `Texto_EN`, `Texto_EU`, `Texto_GL`, `Texto_FR`, `Texto_IT`) VALUES
 (1, 'INICIO', 'Inicio jornada', 'Inici jornada', 'Start shift', 'Junaldi hasiera', 'Inicio xornada', 'Début de journée', 'Inizio giornata'),
 (2, 'FINAL', 'Final jornada', 'Final jornada', 'End shift', 'Junaldi amaiera', 'Final xornada', 'Fin de journée', 'Fine giornata'),

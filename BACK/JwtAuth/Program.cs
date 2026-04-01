@@ -87,6 +87,8 @@ using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     try {
+        Console.WriteLine("Aplicando migraciones si es necesario...");
+        context.Database.Migrate();
         Console.WriteLine("Verificando estructura de base de datos...");
         
         var tablesToUpdate = new Dictionary<string, List<(string Name, string Type)>> {

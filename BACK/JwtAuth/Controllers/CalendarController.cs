@@ -229,5 +229,63 @@ namespace WebApiAuth.Controllers
                 .Include(r => r.Usuario)
                 .CountAsync(r => r.Usuario != null && r.Usuario.EmpresaId == empresaId && r.Status == "PENDING");
         }
+
+        // --- CONCEPTO USER DAYS ---
+
+        [HttpGet("UserConcepts/{usuarioId}/{year}")]
+        public async Task<IActionResult> GetUserConcepts(int usuarioId, int year)
+        {
+            var days = await _db.UserConcepts
+                .Include(d => d.Concepto)
+                .Where(d => d.UsuarioId == usuarioId && d.Date.Year == year)
+                .Select(d => new UserConceptDayDto
+                {
+                    Id = d.Id,
+                    ConceptoId = d.ConceptoId,
+                    UsuarioId = d.UsuarioId,
+                    Date = d.Date,
+                    ConceptoNombre = d.Concepto!.Nombre,
+                    ConceptoColor = d.Concepto!.Color,
+                    Horas = d.Concepto!.Horas
+                })
+                .ToListAsync();
+            return Ok(days);
+        }
+
+        [HttpPost("UserConcept")]
+        [Authorize(Roles = "ADMIN,SUPER")]
+        public async Task<IActionResult> ToggleUserConcept([FromBody] UserConceptDayDto dto)
+        {
+            var day = await _db.UserConcepts
+                .FirstOrDefaultAsync(d => d.UsuarioId == dto.UsuarioId && d.Date.Date == dto.Date.Date);
+
+            if (day == null)
+            {
+                if (dto.ConceptoId > 0)
+                {
+                    day = new UserConceptDay
+                    {
+                        Date = dto.Date.Date,
+                        UsuarioId = dto.UsuarioId,
+                        ConceptoId = dto.ConceptoId
+                    };
+                    _db.UserConcepts.Add(day);
+                }
+            }
+            else
+            {
+                if (dto.ConceptoId == 0)
+                {
+                    _db.UserConcepts.Remove(day);
+                }
+                else
+                {
+                    day.ConceptoId = dto.ConceptoId;
+                }
+            }
+
+            await _db.SaveChangesAsync();
+            return Ok(new { message = "Calendario actualizado" });
+        }
     }
 }

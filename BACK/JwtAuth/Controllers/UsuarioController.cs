@@ -25,6 +25,10 @@ namespace WebApiAuth.Controllers
         public async Task<IActionResult> GetUsuarios()
         {
             var Users = await _db.Users
+                .Include(u => u.JornadaLaboral)
+                .ThenInclude(j => j.Detalles)
+                .Include(u => u.JornadaLaboral)
+                .ThenInclude(j => j.Excepciones)
                 .Select(u => new {
                     u.Id,
                     u.Username,
@@ -34,10 +38,77 @@ namespace WebApiAuth.Controllers
                     u.Date_Created,
                     u.BiometricToken,
                     u.IsNotActive,
-                    u.Language
+                    u.Language,
+                    u.Jornada_Type,
+                    u.Jornada_Start_Week,
+                    u.Jornada_End_Week,
+                    u.JornadaLaboralId,
+                    JornadaLaboral = u.JornadaLaboral != null ? new {
+                        u.JornadaLaboral.Id,
+                        u.JornadaLaboral.Nombre,
+                        Detalles = u.JornadaLaboral.Detalles.Select(d => new {
+                            d.Mes, d.LunesHoras, d.MartesHoras, d.MiercolesHoras, d.JuevesHoras, d.ViernesHoras, d.SabadoHoras, d.DomingoHoras
+                        }).ToList(),
+                        Excepciones = u.JornadaLaboral.Excepciones.Select(e => new {
+                            e.Id, e.Fecha, e.Horas, e.Motivo
+                        }).ToList()
+                    } : null,
+                    u.LunesHoras,
+                    u.MartesHoras,
+                    u.MiercolesHoras,
+                    u.JuevesHoras,
+                    u.ViernesHoras,
+                    u.SabadoHoras,
+                    u.DomingoHoras
                 })
                 .ToListAsync();
             return Ok(Users);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetUsuario(int id)
+        {
+            var user = await _db.Users
+                .Include(u => u.JornadaLaboral)
+                .ThenInclude(j => j.Detalles)
+                .Include(u => u.JornadaLaboral)
+                .ThenInclude(j => j.Excepciones)
+                .FirstOrDefaultAsync(u => u.Id == id);
+
+            if (user == null) return NotFound();
+
+            return Ok(new {
+                user.Id,
+                user.Username,
+                user.Email,
+                user.Role,
+                user.EmpresaId,
+                user.Date_Created,
+                user.BiometricToken,
+                user.IsNotActive,
+                user.Language,
+                user.Jornada_Type,
+                user.Jornada_Start_Week,
+                user.Jornada_End_Week,
+                user.JornadaLaboralId,
+                JornadaLaboral = user.JornadaLaboral != null ? new {
+                    user.JornadaLaboral.Id,
+                    user.JornadaLaboral.Nombre,
+                    Detalles = user.JornadaLaboral.Detalles.Select(d => new {
+                        d.Mes, d.LunesHoras, d.MartesHoras, d.MiercolesHoras, d.JuevesHoras, d.ViernesHoras, d.SabadoHoras, d.DomingoHoras
+                    }).ToList(),
+                    Excepciones = user.JornadaLaboral.Excepciones.Select(e => new {
+                        e.Id, e.Fecha, e.Horas, e.Motivo
+                    }).ToList()
+                } : null,
+                user.LunesHoras,
+                user.MartesHoras,
+                user.MiercolesHoras,
+                user.JuevesHoras,
+                user.ViernesHoras,
+                user.SabadoHoras,
+                user.DomingoHoras
+            });
         }
 
         [HttpGet("PublicList/{email}")]
@@ -89,6 +160,18 @@ namespace WebApiAuth.Controllers
             {
                 User.Language = updateDto.Language;
             }
+
+            User.Jornada_Type = updateDto.Jornada_Type;
+            User.Jornada_Start_Week = updateDto.Jornada_Start_Week ?? User.Jornada_Start_Week;
+            User.Jornada_End_Week = updateDto.Jornada_End_Week ?? User.Jornada_End_Week;
+            User.JornadaLaboralId = updateDto.JornadaLaboralId;
+            User.LunesHoras = updateDto.LunesHoras ?? User.LunesHoras;
+            User.MartesHoras = updateDto.MartesHoras ?? User.MartesHoras;
+            User.MiercolesHoras = updateDto.MiercolesHoras ?? User.MiercolesHoras;
+            User.JuevesHoras = updateDto.JuevesHoras ?? User.JuevesHoras;
+            User.ViernesHoras = updateDto.ViernesHoras ?? User.ViernesHoras;
+            User.SabadoHoras = updateDto.SabadoHoras ?? User.SabadoHoras;
+            User.DomingoHoras = updateDto.DomingoHoras ?? User.DomingoHoras;
 
             // Agrega aquí cualquier otro campo
 
@@ -172,7 +255,18 @@ namespace WebApiAuth.Controllers
                 Role = dto.Role ?? "USER",
                 EmpresaId = dto.IdEmpresa,
                 Date_Created = DateTime.Now,
-                IsNotActive = dto.IsNotActive
+                IsNotActive = dto.IsNotActive,
+                Jornada_Type = dto.Jornada_Type,
+                Jornada_Start_Week = dto.Jornada_Start_Week ?? 1,
+                Jornada_End_Week = dto.Jornada_End_Week ?? 5,
+                JornadaLaboralId = dto.JornadaLaboralId,
+                LunesHoras = dto.LunesHoras ?? 0,
+                MartesHoras = dto.MartesHoras ?? 0,
+                MiercolesHoras = dto.MiercolesHoras ?? 0,
+                JuevesHoras = dto.JuevesHoras ?? 0,
+                ViernesHoras = dto.ViernesHoras ?? 0,
+                SabadoHoras = dto.SabadoHoras ?? 0,
+                DomingoHoras = dto.DomingoHoras ?? 0
             };
 
             // Hashear contraseña
